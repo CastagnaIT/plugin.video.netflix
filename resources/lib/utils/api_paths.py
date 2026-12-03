@@ -36,8 +36,10 @@ LENGTH_ATTRIBUTES = {
 """Predefined lambda expressions that return the number of video results within a path response dict"""
 
 ART_PARTIAL_PATHS = [
-    ['boxarts', [ART_SIZE_SD, ART_SIZE_FHD, ART_SIZE_POSTER], 'jpg', 'value'],
-    ['interestingMoment', [ART_SIZE_SD, ART_SIZE_FHD], 'jpg', 'value'],
+    # 12/2026 - 'boxarts' and 'interestingMoment' must be requested without the trailing 'value', otherwise the
+    # website returns no data. The response still contains the 'value' key, see parse_art in infolabels.py
+    ['boxarts', [ART_SIZE_SD, ART_SIZE_FHD, ART_SIZE_POSTER], 'jpg'],
+    ['interestingMoment', [ART_SIZE_SD, ART_SIZE_FHD], 'jpg'],
     ['artWorkByType', 'LOGO_BRANDED_HORIZONTAL', '_550x124', 'png', 'value'],  # 11/05/2020 same img of bb2OGLogo
     ['storyArt', ART_SIZE_SD, 'jpg', 'value']  # 11/05/2020 same img of BGImages
 ]
