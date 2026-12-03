@@ -245,9 +245,9 @@ def get_quality_infos(delivery, video_codec_hint):
 def parse_art(videoid, item):
     """Parse art info from a path request response to Kodi art infolabels"""
     boxarts = common.get_multiple_paths(
-        paths.ART_PARTIAL_PATHS[0] + ['url'], item, {})
+        paths.ART_PARTIAL_PATHS[0] + ['value', 'url'], item, {})
     interesting_moment = common.get_multiple_paths(
-        paths.ART_PARTIAL_PATHS[1] + ['url'], item, {})
+        paths.ART_PARTIAL_PATHS[1] + ['value', 'url'], item, {})
     clearlogo = common.get_path_safe(
         paths.ART_PARTIAL_PATHS[2] + ['url'], item)
     fanart = common.get_path_safe(
